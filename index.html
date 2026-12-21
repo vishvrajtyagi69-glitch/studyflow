@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow | Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+
+
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2 class="logo">StudyFlow.</h2>
+
+            <nav>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#habits">My Habits</a>
+                <a href="#statistics">Statistics</a>
+            </nav>
+
+            <p class="sidebar-footer">Build better habits.</p>
+
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Good progress starts here.</h1>
+                    <p id="todayDate"></p>
+                </div>
+            </header>
+
+            <!-- Dashboard -->
+            <section id="dashboard">
+
+                <h2>Today's Overview</h2>
+
+                <div class="dashboard-card">
+
+                    <h3>Daily Progress</h3>
+
+                    <div class="progress-container">
+                        <div id="progressBar"></div>
+                    </div>
+
+                    <p>
+                        <span id="completedCount">0</span> /
+                        <span id="totalCount">0</span>
+                        habits completed
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- Habits -->
+            <section id="habits">
+
+                <h2>My Daily Habits</h2>
+
+                <div class="add-habit">
+                    <input
+                        type="text"
+                        id="newHabitInput"
+                        placeholder="Enter a new habit..."
+                    >
+
+                    <button id="addHabitButton">
+                        Add Habit
+                    </button>
+                </div>
+
+                <div id="habitList"></div>
+
+                <button id="resetButton">
+                    Reset Today's Progress
+                </button>
+
+            </section>
+
+            <!-- Weekly statistics -->
+            <section id="statistics">
+
+                <h2>Weekly Statistics</h2>
+
+                <div class="dashboard-card">
+                    <div id="weeklyProgress"></div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+
+
+
+</html>

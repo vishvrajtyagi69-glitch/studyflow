@@ -1,0 +1,231 @@
+
+/* StudyFlow - Basic Styling */
+
+
+/* General styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fb;
+    color: #1e293b;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 230px;
+    background-color: #172554;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 25px;
+    margin-bottom: 45px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar a {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.sidebar a:hover {
+    background-color: #1e40af;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* Main content */
+
+.main-content {
+    flex: 1;
+    padding: 35px;
+    max-width: 1200px;
+}
+
+.topbar {
+    margin-bottom: 35px;
+}
+
+.topbar h1 {
+    margin-bottom: 8px;
+}
+
+/* Sections */
+
+section {
+    margin-bottom: 35px;
+}
+
+h2 {
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+/* Dashboard cards */
+
+.dashboard-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+    margin-bottom: 20px;
+}
+
+/* Daily progress */
+
+.progress-container {
+    width: 100%;
+    height: 12px;
+    background-color: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background-color: #2563eb;
+    transition: width 0.3s ease;
+}
+
+/* Habit input */
+
+.add-habit {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Buttons */
+
+button {
+    border: none;
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:disabled {
+    background-color: #16a34a;
+    cursor: default;
+}
+
+/* Habit rows */
+
+#habitList p {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+#habitList p button:first-of-type {
+    margin-left: auto;
+}
+
+.deleteButton {
+    background-color: #dc2626;
+}
+
+#resetButton {
+    background-color: #dc2626;
+    margin-top: 15px;
+}
+
+/* Weekly statistics */
+
+.weeklyBarBackground {
+    width: 100%;
+    height: 12px;
+    background-color: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.weeklyBar {
+    height: 100%;
+    background-color: #16a34a;
+    border-radius: 20px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .logo {
+        margin: 0 0 15px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .add-habit {
+        flex-direction: column;
+    }
+
+}

@@ -248,3 +248,12 @@ input:focus-visible {
     outline: 3px solid #4d90fe;
     outline-offset: 3px;
 }
+.categoryLabel {
+    display: inline-block;
+    font-size: 12px;
+    padding: 4px 9px;
+    margin-left: 8px;
+    border-radius: 12px;
+    background-color: #e8edf5;
+    color: #34445c;
+}

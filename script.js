@@ -61,10 +61,13 @@ export function addHabit() {
     }
 
     // Add habit
-    habits.push({
-        name: habitName,
-        completed: false
-    });
+    let category = document.getElementById("newHabitCategory").value;
+
+habits.push({
+    name: habitName,
+    category: category,
+    completed: false
+});
 
     saveHabits();
     displayHabits();

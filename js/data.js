@@ -4,13 +4,32 @@
 // ==============================
 
 const defaultHabits = [
-    { name: "Study CS50", completed: false },
-    { name: "Practice Japanese", completed: false },
-    { name: "Read for 30 minutes", completed: false },
-    { name: "Exercise", completed: false },
-    { name: "Complete assignments", completed: false }
+    {
+        name: "Study CS50",
+        category: "Academics",
+        completed: false
+    },
+    {
+        name: "Practice Japanese",
+        category: "Personal Development",
+        completed: false
+    },
+    {
+        name: "Read for 30 minutes",
+        category: "Personal Development",
+        completed: false
+    },
+    {
+        name: "Exercise",
+        category: "Health",
+        completed: false
+    },
+    {
+        name: "Complete assignments",
+        category: "Academics",
+        completed: false
+    }
 ];
-
 
 // ==============================
 // 2. LOAD SAVED HABITS
@@ -19,10 +38,18 @@ const defaultHabits = [
 let savedHabits = localStorage.getItem("studyflowHabits");
 
 export const habits = savedHabits
-    ? JSON.parse(savedHabits)
+    ? JSON.parse(savedHabits).map(function(habit) {
+        return {
+            ...habit,
+            category: habit.category || "Other"
+        };
+    })
     : defaultHabits;
 
-
+    localStorage.setItem(
+    "studyflowHabits",
+    JSON.stringify(habits)
+);
 // ==============================
 // 3. DATE AND HISTORY
 // ==============================

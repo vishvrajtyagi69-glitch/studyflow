@@ -24,15 +24,48 @@ export function displayHabits() {
         editButton.textContent = "Edit";
 
         editButton.addEventListener("click", function() {
-            let newName = prompt("Enter the new habit name:");
 
-            if (newName !== null && newName.trim() !== "") {
-                habits[index].name = newName.trim();
-                saveHabits();
-                displayHabits();
-            }
-        });
+        let newName = prompt(
+        "Enter the new habit name:",
+        habit.name
+        );
 
+        if (newName === null || newName.trim() === "") {
+        return;
+        }
+
+        let categories = [
+        "Academics",
+        "Personal Development",
+        "Health",
+        "Other"
+        ];
+
+        let newCategory = prompt(
+        "Choose a category:\n1. Academics\n2. Personal Development\n3. Health\n4. Other",
+        categories.indexOf(habit.category) + 1
+        );
+
+        if (newCategory === null) {
+        return;
+        }
+
+        let categoryIndex = Number(newCategory) - 1;
+
+        if (!Number.isInteger(categoryIndex) ||
+        categoryIndex < 0 ||
+        categoryIndex >= categories.length) {
+
+        alert("Invalid category selection.");
+        return;
+        }
+
+    habits[index].name = newName.trim();
+    habits[index].category = categories[categoryIndex];
+
+    saveHabits();
+    displayHabits();
+});
         deleteButton.addEventListener("click", function() {
             habits.splice(index, 1);
             saveHabits();
@@ -41,6 +74,12 @@ export function displayHabits() {
 
         let paragraph = document.createElement("p");
         paragraph.textContent = habit.name;
+        let categoryLabel = document.createElement("span");
+
+        categoryLabel.textContent = habit.category;
+        categoryLabel.className = "categoryLabel";
+
+        paragraph.appendChild(categoryLabel);
 
         if (habit.completed && habit.completedAt) {
             paragraph.textContent +=

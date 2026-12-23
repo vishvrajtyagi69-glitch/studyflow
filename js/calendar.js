@@ -50,6 +50,7 @@ for (let day = 1; day <= daysInMonth; day++) {
     let dayElement = document.createElement("div");
 
     dayElement.className = "calendar-day";
+    dayElement.style.cursor = "pointer";
     dayElement.textContent = day;
 
     let dateKey =
@@ -62,11 +63,65 @@ for (let day = 1; day <= daysInMonth; day++) {
     });
 
     if (isCompleted) {
-        dayElement.classList.add("completed");
+    dayElement.classList.add("completed");
+}
+
+// Make the date clickable
+dayElement.addEventListener("click", function() {
+
+    // Remove previous selection
+    document.querySelectorAll(".calendar-day").forEach(function(day) {
+        day.classList.remove("selected");
+    });
+
+    // Highlight selected date
+    dayElement.classList.add("selected");
+
+    // Display its details
+    displayDateDetails(dateKey);
+});
+
+calendarGrid.appendChild(dayElement);
+}
+}
+// Display habits completed on a selected date
+function displayDateDetails(dateKey) {
+
+    let details = document.getElementById("calendarDetails");
+
+    // Find habits completed on this date
+    let completedHabits = habits.filter(function(habit) {
+        return (habit.completionHistory || []).includes(dateKey);
+    });
+
+    // Clear previous details
+    details.innerHTML = "";
+
+    // Display selected date
+    let heading = document.createElement("h3");
+    heading.textContent = "Completed habits on " + dateKey;
+
+    details.appendChild(heading);
+
+    // Check if any habits were completed
+    if (completedHabits.length === 0) {
+
+        let message = document.createElement("p");
+        message.textContent = "No habits completed on this date.";
+
+        details.appendChild(message);
+        return;
     }
 
-    calendarGrid.appendChild(dayElement);
-}
+    // Display completed habits
+    completedHabits.forEach(function(habit) {
+
+        let paragraph = document.createElement("p");
+        paragraph.textContent = "✓ " + habit.name;
+
+        details.appendChild(paragraph);
+
+    });
 }
 // Navigate between months
 export function changeMonth(direction) {

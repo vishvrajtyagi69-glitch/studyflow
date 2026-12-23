@@ -229,3 +229,15 @@ button:disabled {
     }
 
 }
+#habitMessage {
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+#habitMessage.error {
+    color: #e05252;
+}
+
+#habitMessage.success {
+    color: #269b64;
+}

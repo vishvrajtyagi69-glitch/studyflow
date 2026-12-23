@@ -27,32 +27,40 @@ export function resetHabits() {
 
 export function addHabit() {
     let input = document.getElementById("newHabitInput");
+    let message = document.getElementById("habitMessage");
 
     let habitName = input.value.trim();
 
-    // Prevent empty habits
+    // Clear previous message
+    message.textContent = "";
+    message.className = "";
+
+    // Check empty input
     if (habitName === "") {
-        alert("Please enter a habit name.");
+        message.textContent = "Please enter a habit name.";
+        message.className = "error";
         return;
     }
 
-    // Limit habit name length
+    // Check character limit
     if (habitName.length > 40) {
-        alert("Habit name cannot exceed 40 characters.");
+        message.textContent = "Maximum 40 characters allowed.";
+        message.className = "error";
         return;
     }
 
-    // Prevent duplicate habits
+    // Check duplicate habits
     let alreadyExists = habits.some(function(habit) {
         return habit.name.toLowerCase() === habitName.toLowerCase();
     });
 
     if (alreadyExists) {
-        alert("This habit already exists.");
+        message.textContent = "This habit already exists.";
+        message.className = "error";
         return;
     }
 
-    // Add the new habit
+    // Add habit
     habits.push({
         name: habitName,
         completed: false
@@ -62,8 +70,9 @@ export function addHabit() {
     displayHabits();
 
     input.value = "";
+
+    message.textContent = "Habit added successfully!";
+    message.className = "success";
 }
-
-
 
 // Start the application

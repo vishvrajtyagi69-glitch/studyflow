@@ -1,4 +1,8 @@
 import {
+    changeMonth,
+    displayCalendar
+} from "./calendar.js";
+import {
     addHabit,
     resetHabits
 } from "../script.js";
@@ -24,6 +28,7 @@ document.getElementById("addHabitButton").addEventListener(
 // Start the application
 displayTodayDate();
 displayHabits();
+displayCalendar();
 
 // Add a habit when Enter is pressed
 document.getElementById("newHabitInput").addEventListener(
@@ -45,4 +50,19 @@ document.querySelectorAll(".filterButton").forEach(function(button) {
 
     });
 
+   
 });
+// Calendar navigation
+document.getElementById("previousMonth").addEventListener(
+    "click",
+    function() {
+        changeMonth(-1);
+    }
+);
+
+document.getElementById("nextMonth").addEventListener(
+    "click",
+    function() {
+        changeMonth(1);
+    }
+);

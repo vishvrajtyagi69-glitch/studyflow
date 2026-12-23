@@ -11,8 +11,8 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #f5f7fb;
-    color: #1e293b;
+    background-color: #0D0F14;
+    color: #F1F5F9;
 }
 
 .app {
@@ -24,11 +24,12 @@ body {
 
 .sidebar {
     width: 230px;
-    background-color: #172554;
-    color: white;
+    background-color: #12151D;
+    color: #F1F5F9;
     padding: 30px 20px;
     display: flex;
     flex-direction: column;
+    border-right: 1px solid #292E3B;
 }
 
 .logo {
@@ -43,15 +44,16 @@ body {
 }
 
 .sidebar a {
-    color: #cbd5e1;
+    color: #94A3B8;
     text-decoration: none;
     padding: 12px;
     border-radius: 8px;
+    transition: all 0.2s ease;
 }
 
 .sidebar a:hover {
-    background-color: #1e40af;
-    color: white;
+    background-color: #211B32;
+    color: #A78BFA;
 }
 
 .sidebar-footer {
@@ -62,7 +64,7 @@ body {
 
 /* Main content */
 
-.main-content {
+ .main-content {
     flex: 1;
     padding: 35px;
     max-width: 1200px;
@@ -90,11 +92,20 @@ h2 {
 /* Dashboard cards */
 
 .dashboard-card {
-    background-color: white;
+    background-color: #181C26;
     padding: 25px;
     border-radius: 14px;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+    border: 1px solid #292E3B;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     margin-bottom: 20px;
+    color: #F1F5F9;
+    transition: border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.dashboard-card:hover {
+    border-color: #514078;
+    transform: translateY(-2px);
 }
 
 /* Daily progress */
@@ -102,7 +113,7 @@ h2 {
 .progress-container {
     width: 100%;
     height: 12px;
-    background-color: #e2e8f0;
+   background-color: #292E3B;
     border-radius: 20px;
     overflow: hidden;
     margin: 15px 0;
@@ -111,7 +122,7 @@ h2 {
 #progressBar {
     height: 100%;
     width: 0%;
-    background-color: #2563eb;
+    background: linear-gradient(90deg, #7C3AED, #A78BFA);
     transition: width 0.3s ease;
 }
 
@@ -135,19 +146,22 @@ input {
 
 button {
     border: none;
-    background-color: #2563eb;
-    color: white;
+    background-color: #7C3AED;
+    color: #FFFFFF;
     padding: 10px 14px;
-    border-radius: 7px;
+    border-radius: 8px;
     cursor: pointer;
+    transition: all 0.2s ease;
 }
 
-button:hover {
-    opacity: 0.85;
+button:hover:not(:disabled) {
+    background-color: #8B5CF6;
+    transform: translateY(-1px);
 }
 
 button:disabled {
-    background-color: #16a34a;
+    background-color: #292E3B;
+    color: #94A3B8;
     cursor: default;
 }
 
@@ -158,10 +172,12 @@ button:disabled {
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    background-color: white;
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 10px;
+    background-color: #181C26;
+    color: #F1F5F9;
+    padding: 18px;
+    border: 1px solid #292E3B;
+    border-radius: 12px;
+    margin-bottom: 12px;
 }
 
 #habitList p button:first-of-type {
@@ -169,9 +185,12 @@ button:disabled {
 }
 
 .deleteButton {
-    background-color: #dc2626;
+    background-color: #991B1B;
 }
 
+.deleteButton:hover:not(:disabled) {
+    background-color: #DC2626;
+}
 #resetButton {
     background-color: #dc2626;
     margin-top: 15px;
@@ -182,7 +201,7 @@ button:disabled {
 .weeklyBarBackground {
     width: 100%;
     height: 12px;
-    background-color: #e2e8f0;
+    background-color: #292E3B;
     border-radius: 20px;
     overflow: hidden;
     margin-bottom: 15px;
@@ -190,7 +209,7 @@ button:disabled {
 
 .weeklyBar {
     height: 100%;
-    background-color: #16a34a;
+    background-color: #8B5CF6;
     border-radius: 20px;
 }
 
@@ -254,8 +273,9 @@ input:focus-visible {
     padding: 4px 9px;
     margin-left: 8px;
     border-radius: 12px;
-    background-color: #e8edf5;
-    color: #34445c;
+    background-color: #252B3A;
+    color: #C4B5FD;
+    border: 1px solid #39304F;
 }
 .priorityLabel {
     display: inline-block;
@@ -263,8 +283,9 @@ input:focus-visible {
     padding: 4px 9px;
     margin-left: 8px;
     border-radius: 12px;
-    background-color: #fff0d9;
-    color: #805500;
+    background-color: #382C20;
+    color: #FBBF24;
+    border: 1px solid #594329;
 }
 .streakLabel {
     display: inline-block;
@@ -272,8 +293,9 @@ input:focus-visible {
     padding: 4px 9px;
     margin-left: 8px;
     border-radius: 12px;
-    background-color: #fff0e6;
-    color: #b45309;
+    background-color: #30234B;
+    color: #C4B5FD;
+    border: 1px solid #49366E;
 }
 /* Habit Analytics */
 .analytics-grid {
@@ -294,7 +316,7 @@ input:focus-visible {
 }
 /* History Button */
 .historyButton {
-    background-color: #7c3aed;
+    background-color: #5B21B6;
     color: white;
     border: none;
     padding: 10px 16px;
@@ -303,8 +325,8 @@ input:focus-visible {
     margin-left: 5px;
 }
 
-.historyButton:hover {
-    background-color: #6d28d9;
+.historyButton:hover:not(:disabled) {
+    background-color: #7C3AED;
 }
 /* Habit Calendar */
 .calendar-controls {
@@ -326,37 +348,44 @@ input:focus-visible {
     padding: 15px 5px;
     text-align: center;
     border-radius: 8px;
-    background-color: #e5e7eb;
+    background-color: #202532;
+    color: #CBD5E1;
+    border: 1px solid #292E3B;
 }
 
 .calendar-day.completed {
-    background-color: #bbf7d0;
-    color: #166534;
+    background-color: #30234B;
+    color: #C4B5FD;
+    border-color: #7C3AED;
     font-weight: bold;
 }
+
+
 /* Calendar Date Details */
 #calendarDetails {
     margin-top: 25px;
     padding: 20px;
-    background-color: #f3f4f6;
+    background-color: #181C26;
+    border: 1px solid #292E3B;
     border-radius: 10px;
 }
 
 #calendarDetails h3 {
     margin-bottom: 15px;
-    color: #1f2937;
+    color: #F1F5F9;
 }
 
 #calendarDetails p {
     margin: 8px 0;
-    color: #374151;
+    color: #CBD5E1;
 }
 
 .calendar-day.selected {
-    outline: 2px solid #2563eb;
+    outline: 2px solid #A78BFA;
     font-weight: bold;
     transform: scale(1.05);
 }
+
 /* Monthly Completion Chart */
 
 #monthlyChart {
@@ -400,13 +429,14 @@ input:focus-visible {
     transition: height 0.3s ease;
 }
 
-.monthly-bar.active {
-    background-color: #3b82f6;
+ .monthly-bar.active {
+    background-color: #8B5CF6;
 }
 
 .monthly-bar.inactive {
-    background-color: #d1d5db;
+    background-color: #292E3B;
 }
+
 .habit-search {
     margin-top: 20px;
     margin-bottom: 18px;
@@ -453,4 +483,61 @@ input:focus-visible {
     background: white;
     font-size: 14px;
     cursor: pointer;
+}
+/* Obsidian - Inputs and controls */
+
+input,
+select {
+    background-color: #181C26;
+    color: #F1F5F9;
+    border: 1px solid #353B4A;
+    border-radius: 8px;
+}
+
+input::placeholder {
+    color: #64748B;
+}
+
+input:focus,
+select:focus {
+    border-color: #8B5CF6;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+select option {
+    background-color: #181C26;
+    color: #F1F5F9;
+}
+
+/* Sorting label */
+.habit-sorting label {
+    color: #94A3B8;
+}
+
+/* Empty search message */
+.empty-message {
+    color: #94A3B8;
+}
+h1, h2, h3 {
+    color: #F1F5F9;
+}
+
+p {
+    color: #CBD5E1;
+}
+
+.sidebar-footer {
+    color: #64748B;
+}
+.habit-sorting select {
+    background-color: #181C26;
+    color: #F1F5F9;
+    border: 1px solid #353B4A;
+    border-radius: 8px;
+}
+
+.habit-sorting select option {
+    background-color: #181C26;
+    color: #F1F5F9;
 }

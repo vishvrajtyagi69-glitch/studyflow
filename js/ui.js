@@ -1,5 +1,6 @@
 import { habits, today, history } from "./data.js";
 import { saveHabits } from "./storage.js";
+let selectedCategory = "All"; 
 
 // Display all habits
 export function displayHabits() {
@@ -7,7 +8,14 @@ export function displayHabits() {
 
     habitList.innerHTML = "";
 
-    habits.forEach(function(habit, index) {
+    let filteredHabits = selectedCategory === "All"
+    ? habits
+    : habits.filter(function(habit) {
+        return habit.category === selectedCategory;
+    });
+
+filteredHabits.forEach(function(habit) {
+    let index = habits.indexOf(habit);
         let button = document.createElement("button");
 
         button.textContent = habit.completed
@@ -179,4 +187,8 @@ export function displayWeeklyProgress() {
 
         weeklyProgress.appendChild(container);
     });
+}
+export function filterHabits(category) {
+    selectedCategory = category;
+    displayHabits();
 }

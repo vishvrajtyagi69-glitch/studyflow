@@ -5,7 +5,8 @@ import {
 
 import {
     displayHabits,
-    displayTodayDate
+    displayTodayDate,
+    filterHabits
 } from "./ui.js";
 
 // Reset button
@@ -33,3 +34,15 @@ document.getElementById("newHabitInput").addEventListener(
         }
     }
 );
+// Category filter buttons
+document.querySelectorAll(".filterButton").forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        let category = button.dataset.category;
+
+        filterHabits(category);
+
+    });
+
+});

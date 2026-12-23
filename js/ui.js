@@ -16,20 +16,7 @@ export function displayHabits() {
 
 filteredHabits.forEach(function(habit) {
     let index = habits.indexOf(habit);
-    let currentDate = new Date().toISOString().split("T")[0];
 
-let yesterday = new Date();
-yesterday.setDate(yesterday.getDate() - 1);
-
-let yesterdayDate = yesterday.toISOString().split("T")[0];
-
-if (
-    habit.lastCompletedDate !== currentDate &&
-    habit.lastCompletedDate !== yesterdayDate
-) {
-    habit.streak = 0;
-    saveHabits();
-}
         let button = document.createElement("button");
 
         button.textContent = habit.completed
@@ -44,6 +31,33 @@ if (
 
         let editButton = document.createElement("button");
         editButton.textContent = "Edit";
+
+        // History button
+        let historyButton = document.createElement("button");
+
+        historyButton.textContent = "History";
+        historyButton.className = "historyButton";
+
+        historyButton.addEventListener("click", function() {
+
+    let completionHistory = habit.completionHistory || [];
+
+    if (completionHistory.length === 0) {
+        alert("No completion history available yet.");
+        return;
+    }
+
+    let historyMessage =
+        "Total Completions: " + completionHistory.length +
+        "\n\nCompletion Dates:\n";
+
+    completionHistory.forEach(function(date) {
+        historyMessage +=
+            new Date(date + "T00:00:00").toLocaleDateString() + "\n";
+    });
+
+    alert(historyMessage);
+});
 
         editButton.addEventListener("click", function() {
 
@@ -147,13 +161,18 @@ habits[index].priority = priorities[priorityIndex];
         paragraph.appendChild(streakLabel);
 
         if (habit.completed && habit.completedAt) {
-            paragraph.textContent +=
-                " — Completed on " + habit.completedAt;
-        }
+        let completedLabel = document.createElement("span");
+
+           completedLabel.textContent =
+               " — Completed on " + habit.completedAt;
+
+        paragraph.appendChild(completedLabel);
+    }
 
         paragraph.appendChild(button);
         paragraph.appendChild(editButton);
         paragraph.appendChild(deleteButton);
+        paragraph.appendChild(historyButton);
 
         habitList.appendChild(paragraph);
 
@@ -166,23 +185,33 @@ habits[index].priority = priorities[priorityIndex];
 
     let yesterdayDate = yesterday.toISOString().split("T")[0];
 
-    if (habit.lastCompletedDate === currentDate) {
-        return;
-    }
+           if (habit.lastCompletedDate === currentDate) {
+             return;
+        }
 
-    if (habit.lastCompletedDate === yesterdayDate) {
-        habit.streak++;
-    } else {
-        habit.streak = 1;
-    }
+            if (habit.lastCompletedDate === yesterdayDate) {
+              habit.streak++;
+        } else {
+              habit.streak = 1;
+        }
 
     habit.lastCompletedDate = currentDate;
     habit.completed = true;
 
     habit.completedAt = new Date().toLocaleDateString();
 
-    saveHabits();
-    displayHabits();
+// Record completion history
+if (!habit.completionHistory) {
+    habit.completionHistory = [];
+}
+
+if (!habit.completionHistory.includes(currentDate)) {
+    habit.completionHistory.push(currentDate);
+}
+
+saveHabits();
+displayHabits();
+
 });
     });
 

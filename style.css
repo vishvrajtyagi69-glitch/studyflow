@@ -292,3 +292,17 @@ input:focus-visible {
     font-weight: bold;
     margin-top: 10px;
 }
+/* History Button */
+.historyButton {
+    background-color: #7c3aed;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.historyButton:hover {
+    background-color: #6d28d9;
+}

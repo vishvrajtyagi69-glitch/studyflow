@@ -10,7 +10,8 @@ const defaultHabits = [
         priority: "Medium",
         completed: false,
         streak: 0,
-        lastCompletedDate: null
+        lastCompletedDate: null,
+        completionHistory: []
     },
     {
         name: "Practice Japanese",
@@ -18,7 +19,8 @@ const defaultHabits = [
         priority: "Medium",
         completed: false,
         streak: 0,
-        lastCompletedDate: null
+        lastCompletedDate: null,
+        completionHistory: []
     },
     {
         name: "Read for 30 minutes",
@@ -26,7 +28,8 @@ const defaultHabits = [
         priority: "Medium",
         completed: false,
         streak: 0,
-        lastCompletedDate: null
+        lastCompletedDate: null,
+        completionHistory: []
     },
     {
         name: "Exercise",
@@ -34,7 +37,8 @@ const defaultHabits = [
         priority: "Medium",
         completed: false,
         streak: 0,
-        lastCompletedDate: null
+        lastCompletedDate: null,
+        completionHistory: []
     },
     {
         name: "Complete assignments",
@@ -42,7 +46,8 @@ const defaultHabits = [
         priority: "Medium",
         completed: false,
         streak: 0,
-        lastCompletedDate: null
+        lastCompletedDate: null,
+        completionHistory: []
     }
 ];
 
@@ -55,12 +60,13 @@ let savedHabits = localStorage.getItem("studyflowHabits");
 export const habits = savedHabits
     ? JSON.parse(savedHabits).map(function(habit) {
         return {
-            ...habit,
-            category: habit.category || "Other",
-            priority: habit.priority || "Medium",
-            streak: habit.streak ?? 0,
-            lastCompletedDate: habit.lastCompletedDate ?? null
-        };
+           ...habit,
+           category: habit.category || "Other",
+           priority: habit.priority || "Medium",
+           streak: habit.streak ?? 0,
+           lastCompletedDate: habit.lastCompletedDate ?? null,
+           completionHistory: habit.completionHistory ?? []
+       };
     })
     : defaultHabits;
     

@@ -1,6 +1,8 @@
 import { habits, today, history } from "./data.js";
 import { saveHabits } from "./storage.js";
 let selectedCategory = "All"; 
+let searchTerm = "";
+let sortType = "default";
 
 // Display all habits
 export function displayHabits() {
@@ -8,11 +10,26 @@ export function displayHabits() {
 
     habitList.innerHTML = "";
 
-    let filteredHabits = selectedCategory === "All"
-    ? habits
-    : habits.filter(function(habit) {
-        return habit.category === selectedCategory;
-    });
+    let filteredHabits = habits.filter(function(habit) {
+
+    let matchesCategory =
+        selectedCategory === "All" ||
+        habit.category === selectedCategory;
+
+    let matchesSearch =
+        habit.name.toLowerCase().includes(searchTerm.toLowerCase());
+
+    return matchesCategory && matchesSearch;
+
+});
+
+if (filteredHabits.length === 0) {
+
+    habitList.innerHTML =
+        "<p class='empty-message'>No habits found. Try a different search.</p>";
+
+    return;
+}
 
 filteredHabits.forEach(function(habit) {
     let index = habits.indexOf(habit);
@@ -58,6 +75,35 @@ filteredHabits.forEach(function(habit) {
 
     alert(historyMessage);
 });
+if (sortType === "name") {
+
+    filteredHabits.sort(function(a, b) {
+        return a.name.localeCompare(b.name);
+    });
+
+}
+
+if (sortType === "priority") {
+
+    let priorityOrder = {
+        High: 3,
+        Medium: 2,
+        Low: 1
+    };
+
+    filteredHabits.sort(function(a, b) {
+        return priorityOrder[b.priority] - priorityOrder[a.priority];
+    });
+
+}
+
+if (sortType === "streak") {
+
+    filteredHabits.sort(function(a, b) {
+        return (b.streak || 0) - (a.streak || 0);
+    });
+
+}
 
         editButton.addEventListener("click", function() {
 
@@ -218,6 +264,7 @@ displayHabits();
     updateProgress();
     displayWeeklyProgress();
     updateAnalytics();
+    displayMonthlyStatistics();
 }
 
 // Calculate and display progress
@@ -298,6 +345,16 @@ export function filterHabits(category) {
     selectedCategory = category;
     displayHabits();
 }
+// Search habits
+export function searchHabits(value) {
+    searchTerm = value.trim();
+    displayHabits();
+}
+// Sort habits
+export function sortHabits(value) {
+    sortType = value;
+    displayHabits();
+}
 // Calculate and display habit analytics
 export function updateAnalytics() {
 
@@ -335,4 +392,127 @@ export function updateAnalytics() {
 
     document.getElementById("activeHabits").textContent =
         activeHabits;
+}
+// Display monthly habit statistics
+export function displayMonthlyStatistics() {
+
+    let today = new Date();
+
+    let currentMonth =
+        today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0");
+
+    let completedCount = 0;
+    let activeDates = new Set();
+
+    let mostConsistent = "-";
+    let highestCount = 0;
+
+    habits.forEach(function(habit) {
+
+        let monthlyDates = (habit.completionHistory || []).filter(
+            function(date) {
+                return date.startsWith(currentMonth);
+            }
+        );
+
+        completedCount += monthlyDates.length;
+
+        monthlyDates.forEach(function(date) {
+            activeDates.add(date);
+        });
+
+        if (monthlyDates.length > highestCount) {
+            highestCount = monthlyDates.length;
+            mostConsistent = habit.name;
+        }
+
+    });
+
+    let possibleCompletions = habits.length * today.getDate();
+
+    let completionRate = possibleCompletions > 0
+        ? Math.round((completedCount / possibleCompletions) * 100)
+        : 0;
+
+    document.getElementById("monthlyCompleted").textContent =
+        completedCount;
+
+    document.getElementById("monthlyRate").textContent =
+        completionRate + "%";
+
+    document.getElementById("mostConsistent").textContent =
+        mostConsistent;
+
+    document.getElementById("activeDays").textContent =
+        activeDates.size;
+
+        // Generate monthly completion chart
+let chart = document.getElementById("monthlyChart");
+
+chart.innerHTML = "";
+
+let daysInMonth = today.getDate();
+
+let dailyCompletions = [];
+
+for (let day = 1; day <= daysInMonth; day++) {
+
+    let dateKey =
+        currentMonth + "-" +
+        String(day).padStart(2, "0");
+
+    let count = 0;
+
+    habits.forEach(function(habit) {
+
+        if ((habit.completionHistory || []).includes(dateKey)) {
+            count++;
+        }
+
+    });
+
+    dailyCompletions.push({
+        day: day,
+        count: count
+    });
+}
+
+// Find highest daily completion count
+let maximum = Math.max(
+    ...dailyCompletions.map(function(item) {
+        return item.count;
+    }),
+    1
+);
+// Display daily completion bars
+dailyCompletions.forEach(function(item) {
+
+    let barContainer = document.createElement("div");
+    barContainer.className = "monthly-bar-container";
+
+    let bar = document.createElement("div");
+    bar.className = item.count > 0
+    ? "monthly-bar active"
+    : "monthly-bar inactive";
+    bar.title =
+    item.count + " habits completed on day " + item.day;
+
+    let height = (item.count / maximum) * 150;
+
+    bar.style.height = height + "px";
+
+    let label = document.createElement("span");
+    label.textContent = item.day;
+
+    let countLabel = document.createElement("small");
+    countLabel.textContent = item.count;
+
+    barContainer.appendChild(countLabel);
+    barContainer.appendChild(bar);
+    barContainer.appendChild(label);
+
+    chart.appendChild(barContainer);
+
+});
 }

@@ -357,3 +357,100 @@ input:focus-visible {
     font-weight: bold;
     transform: scale(1.05);
 }
+/* Monthly Completion Chart */
+
+#monthlyChart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    min-height: 200px;
+    padding: 20px 10px;
+    overflow-x: auto;
+}
+
+.monthly-bar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 30px;
+    gap: 5px;
+}
+
+.monthly-bar {
+    width: 22px;
+    background-color: #3b82f6;
+    border-radius: 5px 5px 0 0;
+    min-height: 3px;
+    transition: height 0.3s ease;
+}
+
+.monthly-bar-container span {
+    font-size: 12px;
+}
+
+.monthly-bar-container small {
+    font-size: 11px;
+    color: #6b7280;
+}
+.monthly-bar {
+    width: 22px;
+    border-radius: 5px 5px 0 0;
+    min-height: 3px;
+    transition: height 0.3s ease;
+}
+
+.monthly-bar.active {
+    background-color: #3b82f6;
+}
+
+.monthly-bar.inactive {
+    background-color: #d1d5db;
+}
+.habit-search {
+    margin-top: 20px;
+    margin-bottom: 18px;
+}
+
+.habit-search input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    box-sizing: border-box;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.habit-search input:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+.empty-message {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    font-size: 14px;
+}
+.habit-sorting {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    margin-bottom: 15px;
+}
+
+.habit-sorting label {
+    font-size: 14px;
+    color: #666;
+}
+
+.habit-sorting select {
+    padding: 9px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: white;
+    font-size: 14px;
+    cursor: pointer;
+}

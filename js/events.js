@@ -10,7 +10,9 @@ import {
 import {
     displayHabits,
     displayTodayDate,
-    filterHabits
+    filterHabits,
+    searchHabits,
+    sortHabits
 } from "./ui.js";
 
 // Reset button
@@ -52,6 +54,23 @@ document.querySelectorAll(".filterButton").forEach(function(button) {
 
    
 });
+// Habit sorting
+document.getElementById("habitSort").addEventListener(
+    "change",
+    function(event) {
+        sortHabits(event.target.value);
+    }
+);
+
+// Habit search
+document.getElementById("habitSearch").addEventListener(
+    "input",
+    function(event) {
+
+        searchHabits(event.target.value);
+
+    }
+);
 // Calendar navigation
 document.getElementById("previousMonth").addEventListener(
     "click",

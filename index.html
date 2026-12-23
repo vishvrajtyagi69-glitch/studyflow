@@ -113,7 +113,23 @@
                 Other
                     </button>
                 </div>
+                <div class="habit-sorting">
+                <label for="habitSort">Sort by:</label>
 
+                <select id="habitSort">
+                   <option value="default">Default</option>
+                   <option value="name">Name (A–Z)</option>
+                   <option value="priority">Priority (High to Low)</option>
+                   <option value="streak">Streak (Highest First)</option>
+                </select>
+                </div>
+                <div class="habit-search">
+                <input
+                 type="text"
+                 id="habitSearch"
+                 placeholder="Search your habits..."
+                 >
+                 </div>
                 <div id="habitList"></div>
 
                 <button id="resetButton">
@@ -150,6 +166,44 @@
             <h3>Active Habits</h3>
             <p id="activeHabits">0</p>
         </div>
+
+    </div>
+
+</section>
+
+<!-- Monthly Statistics -->
+<section id="monthlyStatistics">
+
+    <h2>Monthly Statistics</h2>
+
+    <div class="analytics-grid">
+
+        <div class="dashboard-card">
+            <h3>Habits Completed</h3>
+            <p id="monthlyCompleted">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Completion Rate</h3>
+            <p id="monthlyRate">0%</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Most Consistent Habit</h3>
+            <p id="mostConsistent">-</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Active Days</h3>
+            <p id="activeDays">0</p>
+        </div>
+
+    </div>
+    <div class="dashboard-card monthly-chart-card">
+
+    <h3>Monthly Completion Trend</h3>
+
+    <div id="monthlyChart"></div>
 
     </div>
 

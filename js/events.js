@@ -23,3 +23,13 @@ document.getElementById("addHabitButton").addEventListener(
 // Start the application
 displayTodayDate();
 displayHabits();
+
+// Add a habit when Enter is pressed
+document.getElementById("newHabitInput").addEventListener(
+    "keydown",
+    function(event) {
+        if (event.key === "Enter") {
+            addHabit();
+        }
+    }
+);

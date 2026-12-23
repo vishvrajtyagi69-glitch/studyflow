@@ -241,3 +241,10 @@ button:disabled {
 #habitMessage.success {
     color: #269b64;
 }
+
+/* Keyboard accessibility */
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #4d90fe;
+    outline-offset: 3px;
+}

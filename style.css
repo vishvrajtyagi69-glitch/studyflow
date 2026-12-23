@@ -178,6 +178,15 @@ button:disabled {
     border: 1px solid #292E3B;
     border-radius: 12px;
     margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease,
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+}
+#habitList p:hover {
+    transform: translateY(-2px);
+    border-color: #514078;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
 
 #habitList p button:first-of-type {
@@ -540,4 +549,38 @@ p {
 .habit-sorting select option {
     background-color: #181C26;
     color: #F1F5F9;
+}
+/* Obsidian responsive improvements */
+
+@media (max-width: 700px) {
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .dashboard-card {
+        padding: 18px;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #habitList p {
+        padding: 14px;
+    }
+
+    .calendar-grid {
+        gap: 5px;
+    }
+
+    .calendar-day {
+        padding: 12px 3px;
+        font-size: 13px;
+    }
+
+    .habit-sorting {
+        flex-wrap: wrap;
+    }
+
 }

@@ -25,7 +25,6 @@ export function resetHabits() {
 }
 
 
-// Add a new habit
 export function addHabit() {
     let input = document.getElementById("newHabitInput");
 
@@ -37,7 +36,23 @@ export function addHabit() {
         return;
     }
 
-    // Add the habit to the array
+    // Limit habit name length
+    if (habitName.length > 40) {
+        alert("Habit name cannot exceed 40 characters.");
+        return;
+    }
+
+    // Prevent duplicate habits
+    let alreadyExists = habits.some(function(habit) {
+        return habit.name.toLowerCase() === habitName.toLowerCase();
+    });
+
+    if (alreadyExists) {
+        alert("This habit already exists.");
+        return;
+    }
+
+    // Add the new habit
     habits.push({
         name: habitName,
         completed: false
@@ -46,7 +61,6 @@ export function addHabit() {
     saveHabits();
     displayHabits();
 
-    // Clear the input field
     input.value = "";
 }
 

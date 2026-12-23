@@ -275,3 +275,20 @@ input:focus-visible {
     background-color: #fff0e6;
     color: #b45309;
 }
+/* Habit Analytics */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.analytics-grid .dashboard-card {
+    padding: 20px;
+}
+
+.analytics-grid .dashboard-card p {
+    font-size: 26px;
+    font-weight: bold;
+    margin-top: 10px;
+}

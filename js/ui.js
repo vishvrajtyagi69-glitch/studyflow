@@ -28,6 +28,7 @@ if (
     habit.lastCompletedDate !== yesterdayDate
 ) {
     habit.streak = 0;
+    saveHabits();
 }
         let button = document.createElement("button");
 
@@ -187,6 +188,7 @@ habits[index].priority = priorities[priorityIndex];
 
     updateProgress();
     displayWeeklyProgress();
+    updateAnalytics();
 }
 
 // Calculate and display progress
@@ -266,4 +268,42 @@ export function displayWeeklyProgress() {
 export function filterHabits(category) {
     selectedCategory = category;
     displayHabits();
+}
+// Calculate and display habit analytics
+export function updateAnalytics() {
+
+    // Total habits completed today
+    let completedToday = habits.filter(function(habit) {
+        return habit.completed;
+    }).length;
+
+    // Highest streak among all habits
+    let bestStreak = 0;
+
+    habits.forEach(function(habit) {
+        if (habit.streak > bestStreak) {
+            bestStreak = habit.streak;
+        }
+    });
+
+    // Today's completion percentage
+    let completionRate = habits.length === 0
+        ? 0
+        : Math.round((completedToday / habits.length) * 100);
+
+    // Total active habits
+    let activeHabits = habits.length;
+
+    // Display the results
+    document.getElementById("analyticsCompleted").textContent =
+        completedToday;
+
+    document.getElementById("bestStreak").textContent =
+        bestStreak + " days";
+
+    document.getElementById("completionRate").textContent =
+        completionRate + "%";
+
+    document.getElementById("activeHabits").textContent =
+        activeHabits;
 }

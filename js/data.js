@@ -41,11 +41,12 @@ export const habits = savedHabits
     ? JSON.parse(savedHabits).map(function(habit) {
         return {
             ...habit,
-            category: habit.category || "Other"
+            category: habit.category || "Other",
+            priority: habit.priority || "Medium"
         };
     })
     : defaultHabits;
-
+    
     localStorage.setItem(
     "studyflowHabits",
     JSON.stringify(habits)

@@ -62,10 +62,12 @@ export function addHabit() {
 
     // Add habit
     let category = document.getElementById("newHabitCategory").value;
+    let priority = document.getElementById("newHabitPriority").value;
 
 habits.push({
     name: habitName,
     category: category,
+    priority: priority,
     completed: false
 });
 

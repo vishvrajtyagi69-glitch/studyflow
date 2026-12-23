@@ -257,3 +257,12 @@ input:focus-visible {
     background-color: #e8edf5;
     color: #34445c;
 }
+.priorityLabel {
+    display: inline-block;
+    font-size: 12px;
+    padding: 4px 9px;
+    margin-left: 8px;
+    border-radius: 12px;
+    background-color: #fff0d9;
+    color: #805500;
+}

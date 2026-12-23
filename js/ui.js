@@ -71,6 +71,34 @@ filteredHabits.forEach(function(habit) {
     habits[index].name = newName.trim();
     habits[index].category = categories[categoryIndex];
 
+    let priorities = [
+    "High",
+    "Medium",
+    "Low"
+];
+
+let newPriority = prompt(
+    "Choose a priority:\n1. High\n2. Medium\n3. Low",
+    priorities.indexOf(habit.priority) + 1
+);
+
+if (newPriority === null) {
+    return;
+}
+
+let priorityIndex = Number(newPriority) - 1;
+
+if (
+    !Number.isInteger(priorityIndex) ||
+    priorityIndex < 0 ||
+    priorityIndex >= priorities.length
+) {
+    alert("Invalid priority selection.");
+    return;
+}
+
+habits[index].priority = priorities[priorityIndex];
+
     saveHabits();
     displayHabits();
 });
@@ -88,6 +116,14 @@ filteredHabits.forEach(function(habit) {
         categoryLabel.className = "categoryLabel";
 
         paragraph.appendChild(categoryLabel);
+
+        let priorityLabel = document.createElement("span");
+
+        priorityLabel.textContent = habit.priority + " Priority";
+
+        priorityLabel.className = "priorityLabel";
+
+        paragraph.appendChild(priorityLabel);
 
         if (habit.completed && habit.completedAt) {
             paragraph.textContent +=

@@ -7,27 +7,42 @@ const defaultHabits = [
     {
         name: "Study CS50",
         category: "Academics",
-        completed: false
+        priority: "Medium",
+        completed: false,
+        streak: 0,
+        lastCompletedDate: null
     },
     {
         name: "Practice Japanese",
         category: "Personal Development",
-        completed: false
+        priority: "Medium",
+        completed: false,
+        streak: 0,
+        lastCompletedDate: null
     },
     {
         name: "Read for 30 minutes",
         category: "Personal Development",
-        completed: false
+        priority: "Medium",
+        completed: false,
+        streak: 0,
+        lastCompletedDate: null
     },
     {
         name: "Exercise",
         category: "Health",
-        completed: false
+        priority: "Medium",
+        completed: false,
+        streak: 0,
+        lastCompletedDate: null
     },
     {
         name: "Complete assignments",
         category: "Academics",
-        completed: false
+        priority: "Medium",
+        completed: false,
+        streak: 0,
+        lastCompletedDate: null
     }
 ];
 
@@ -42,7 +57,9 @@ export const habits = savedHabits
         return {
             ...habit,
             category: habit.category || "Other",
-            priority: habit.priority || "Medium"
+            priority: habit.priority || "Medium",
+            streak: habit.streak ?? 0,
+            lastCompletedDate: habit.lastCompletedDate ?? null
         };
     })
     : defaultHabits;

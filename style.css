@@ -266,3 +266,12 @@ input:focus-visible {
     background-color: #fff0d9;
     color: #805500;
 }
+.streakLabel {
+    display: inline-block;
+    font-size: 12px;
+    padding: 4px 9px;
+    margin-left: 8px;
+    border-radius: 12px;
+    background-color: #fff0e6;
+    color: #b45309;
+}

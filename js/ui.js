@@ -16,6 +16,19 @@ export function displayHabits() {
 
 filteredHabits.forEach(function(habit) {
     let index = habits.indexOf(habit);
+    let currentDate = new Date().toISOString().split("T")[0];
+
+let yesterday = new Date();
+yesterday.setDate(yesterday.getDate() - 1);
+
+let yesterdayDate = yesterday.toISOString().split("T")[0];
+
+if (
+    habit.lastCompletedDate !== currentDate &&
+    habit.lastCompletedDate !== yesterdayDate
+) {
+    habit.streak = 0;
+}
         let button = document.createElement("button");
 
         button.textContent = habit.completed
@@ -124,6 +137,13 @@ habits[index].priority = priorities[priorityIndex];
         priorityLabel.className = "priorityLabel";
 
         paragraph.appendChild(priorityLabel);
+        let streakLabel = document.createElement("span");
+
+        streakLabel.textContent = "🔥 " + habit.streak + " day streak";
+
+        streakLabel.className = "streakLabel";
+
+        paragraph.appendChild(streakLabel);
 
         if (habit.completed && habit.completedAt) {
             paragraph.textContent +=
@@ -137,13 +157,32 @@ habits[index].priority = priorities[priorityIndex];
         habitList.appendChild(paragraph);
 
         button.addEventListener("click", function() {
-            habits[index].completed = true;
-            habits[index].completedAt =
-                new Date().toLocaleDateString();
 
-            saveHabits();
-            displayHabits();
-        });
+    let currentDate = new Date().toISOString().split("T")[0];
+
+    let yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    let yesterdayDate = yesterday.toISOString().split("T")[0];
+
+    if (habit.lastCompletedDate === currentDate) {
+        return;
+    }
+
+    if (habit.lastCompletedDate === yesterdayDate) {
+        habit.streak++;
+    } else {
+        habit.streak = 1;
+    }
+
+    habit.lastCompletedDate = currentDate;
+    habit.completed = true;
+
+    habit.completedAt = new Date().toLocaleDateString();
+
+    saveHabits();
+    displayHabits();
+});
     });
 
     updateProgress();

@@ -476,7 +476,7 @@ input:focus-visible {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-top: 18px;
+    margin-top: 20px;
     margin-bottom: 15px;
 }
 
@@ -651,5 +651,34 @@ p {
         min-width: 0;
         box-sizing: border-box;
     }
+    #categoryFilters {
+    gap: 8px;
+    }
 
+    #categoryFilters .filterButton {
+    padding: 9px 12px;
+    font-size: 13px;
+    }
+
+}
+/* Category Filter Layout */
+
+#categoryFilters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 15px 0;
+}
+
+#categoryFilters .filterButton {
+    flex: 0 1 auto;
+    white-space: normal;
+    min-width: 0;
+}
+
+#categoryFilters .filterButton.active {
+    background-color: #A78BFA;
+    color: #0D0F14;
 }

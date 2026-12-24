@@ -60,8 +60,8 @@ filteredHabits.forEach(function(habit) {
     let completionHistory = habit.completionHistory || [];
 
     if (completionHistory.length === 0) {
-        alert("No completion history available yet.");
-        return;
+    showToast("No completion history available yet.", "error");
+    return;
     }
 
     let historyMessage =
@@ -138,7 +138,7 @@ if (sortType === "streak") {
         categoryIndex < 0 ||
         categoryIndex >= categories.length) {
 
-        alert("Invalid category selection.");
+        showToast("Invalid category selection.", "error");
         return;
         }
 
@@ -167,19 +167,22 @@ if (
     priorityIndex < 0 ||
     priorityIndex >= priorities.length
 ) {
-    alert("Invalid priority selection.");
+   showToast("Invalid priority selection.", "error");
     return;
 }
 
 habits[index].priority = priorities[priorityIndex];
 
-    saveHabits();
-    displayHabits();
+saveHabits();
+displayHabits();
+
+showToast("Habit updated successfully!", "success");
 });
         deleteButton.addEventListener("click", function() {
             habits.splice(index, 1);
             saveHabits();
             displayHabits();
+            showToast("Habit deleted successfully!", "success");
         });
 
         let paragraph = document.createElement("p");
@@ -257,6 +260,7 @@ if (!habit.completionHistory.includes(currentDate)) {
 
 saveHabits();
 displayHabits();
+showToast("Habit completed! Great work.", "success");
 
 });
     });
@@ -515,4 +519,21 @@ dailyCompletions.forEach(function(item) {
     chart.appendChild(barContainer);
 
 });
+}
+// Show toast notification
+export function showToast(message, type = "success") {
+
+    let container = document.getElementById("toastContainer");
+
+    let toast = document.createElement("div");
+
+    toast.className = "toast " + type;
+    toast.textContent = message;
+
+    container.appendChild(toast);
+
+    setTimeout(function() {
+        toast.remove();
+    }, 3000);
+
 }

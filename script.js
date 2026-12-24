@@ -4,9 +4,9 @@ import { saveHabits } from "./js/storage.js";
 
 import {
     displayHabits,
-    displayTodayDate
+    displayTodayDate,
+    showToast
 } from "./js/ui.js";
-
 
 
 
@@ -22,6 +22,8 @@ export function resetHabits() {
 
     saveHabits();
     displayHabits();
+    showToast("Daily progress has been reset.", "success");
+    
 }
 
 
@@ -78,6 +80,7 @@ habits.push({
 
     message.textContent = "Habit added successfully!";
     message.className = "success";
+    showToast("Habit added successfully!", "success");
 }
 
 // Start the application
